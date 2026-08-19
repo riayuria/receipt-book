@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f4ef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="截图记账" />
+  <title>截图记账</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Ria · 本地记账</p>
+        <h1>截图记账</h1>
+        <p class="sub">选付款截图 → 自动识别 → 确认入账</p>
+      </div>
+      <button id="exportBtn" class="ghost">导出 CSV</button>
+    </header>
+
+    <section class="card summary">
+      <div>
+        <span>本月支出</span>
+        <strong id="monthTotal">¥0.00</strong>
+      </div>
+      <div>
+        <span>本月笔数</span>
+        <strong id="monthCount">0</strong>
+      </div>
+    </section>
+
+    <section class="card import-card">
+      <label class="picker">
+        <input id="imageInput" type="file" accept="image/*" multiple />
+        <span class="picker-title">＋ 识别付款截图</span>
+        <span class="picker-sub">可一次选择多张微信 / 支付宝截图</span>
+      </label>
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress"><div id="progressBar"></div></div>
+        <p id="progressText">准备识别…</p>
+      </div>
+      <p class="privacy">图片只在你的浏览器里识别，不会上传到本应用服务器。</p>
+    </section>
+
+    <section id="reviewSection" class="card hidden">
+      <div class="section-title">
+        <h2>待确认</h2>
+        <span id="reviewCount"></span>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>最近流水</h2>
+        <button id="clearBtn" class="text-btn">清空</button>
+      </div>
+      <div id="ledgerList" class="ledger-list"></div>
+      <p id="emptyState" class="empty">还没有账单，先丢一张付款截图进来。</p>
+    </section>
+  </main>
+
+  <template id="reviewTemplate">
+    <article class="review-item">
+      <img class="thumb" alt="付款截图预览" />
+      <div class="fields">
+        <label>金额<input class="amount" inputmode="decimal" /></label>
+        <label>商户<input class="merchant" /></label>
+        <label>分类
+          <select class="category">
+            <option>餐饮</option><option>交通</option><option>购物</option>
+            <option>六六</option><option>家居</option><option>运动</option>
+            <option>医美</option><option>旅游</option><option>房贷</option>
+            <option>其他</option>
+          </select>
+        </label>
+        <label>时间<input class="datetime" type="datetime-local" /></label>
+        <details>
+          <summary>查看识别文字</summary>
+          <pre class="ocr-text"></pre>
+        </details>
+        <div class="actions">
+          <button class="save primary">记账</button>
+          <button class="skip ghost">跳过</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
